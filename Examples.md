@@ -3,6 +3,7 @@
 Here’s a simple terminal UI counter that you can increment and decrement interactively.
 
 > When running the code, always run in release mode if possible.
+> For this example, the optional feature `shorten_mod_name` needs to be enabled.
 
 ```rust
 use feather_tui as tui;
@@ -72,6 +73,7 @@ fn main() -> tui::FtuiResult<()> {
 Here’s an example of how to use `Trigger`s and `Callback`s to create a simple static UI.
 
 > When running the code, always run in release mode if possible.
+> For this example, the optional feature `shorten_mod_name` needs to be enabled.
 
 ```rust
 use feather_tui as tui;
