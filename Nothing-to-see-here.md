@@ -104,12 +104,12 @@ TextFlags::ALIGN_RIGHT | TextFlags::COLOR_RED | TextFlags::STYLE_BOLD | TextFlag
 
 I also mentioned earlier that `SeparatorStyle` is for customizing the `Separator` component. There are five different styles for the `Separator` component. Here’s how each style looks:
 
-| Styles         | Purpose                               |
+| Styles         | Looks                                 |
 | -------------- | ------------------------------------- |
-| `Solid`        | █████████████████████████████████████ |
-| `Medium`       | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ |
-| `Thin`         | ───────────────────────────────────── |
-| `Double`       | ═════════════════════════════════════ |
+| `Solid`        | ███████████████████                   |
+| `Medium`       | ━━━━━━━━━━━━━━━━━━━                   |
+| `Thin`         | ───────────────────                   |
+| `Double`       | ═══════════════════                   |
 | `Custom(char)` | A custom character for the separator. |
 
 ### ➕ Adding Components To The Container
