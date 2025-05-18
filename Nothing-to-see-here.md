@@ -230,6 +230,8 @@ tui::unready()?;
 
 Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
 
+> When running the code, always run in release mode if possible.
+
 ```rust
 use feather_tui as tui;
 
@@ -260,9 +262,13 @@ fn main () -> tui::FtuiResult<()> {
 }
 ```
 
+> When running the code, always run in release mode if possible.
+
 ## 🎯 Optimized Code
 
 This is an optimized version of the code. It uses the `Container::draw` method to render the container directly. This approach is ideal for one-off rendering scenarios like this. The result is shorter, cleaner, and easier to read—while producing the same visual output:
+
+> When running the code, always run in release mode if possible.
 
 ```rust
 use feather_tui as tui;
@@ -298,6 +304,8 @@ For the mean time here are some example.
 ## Counter Example
 
 Here’s a simple terminal UI counter that you can increment and decrement interactively.
+
+> When running the code, always run in release mode if possible.
 
 ```rust
 use feather_tui as tui;
