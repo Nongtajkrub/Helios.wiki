@@ -165,8 +165,8 @@ However if you're just getting started, it's recommended to follow these steps t
 To render and display our UI to the terminal, we'll need a `Renderer`. Here is how to create a `Renderer`:
 
 ```rust
-// Create a Renderer with a dimension of 40x20 characters.
-let mut renderer = tui::Renderer::new(40, 20);
+// Create a Renderer with a dimension of 60x30 characters.
+let mut renderer = tui::Renderer::new(60, 30);
 ```
 
 You can also create a fullscreen renderer that fills the entire terminal window:
