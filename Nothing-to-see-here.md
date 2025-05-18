@@ -149,12 +149,13 @@ let mut container = tui::ContainerBuilder::new()
 There are six steps to drawing the UI. Alternatively, for quick and simple use cases, you can use the `Container::draw` method to render a container directly without creating a `Renderer` or going through manual rendering steps. This is ideal for one-off renders. If you're planning to render multiple times, it's more efficient to create a `Renderer` and reuse it to avoid redundant setup. In such cases, `Renderer::simple_draw` offers a convenient way to streamline the process.
 
 ```rust
-// Draw the container with a width and height of 40 and 20 using the Container::draw method.
+// Draw the container with a width and height of 60 and 30 using the Container::draw method.
 // We are using the container we created earlier.
 container.draw(40, 20);
 
-// Draw the container with a width and height of 40 and 20 using the Renderer::simple_draw method.
-// We are using the renderer we created earlier.
+// Draw the container with a width and height of 60 and 30 using the `Renderer::simple_draw` method.
+let renderer = tui::Renderer::new(60, 30);
+
 renderer.simple_draw(&mut container)?;
 ```
 
