@@ -38,36 +38,23 @@ fn main() -> tui::FtuiResult<()> {
 
 Let's start by creating a simple terminal UI to understand the basics.
 
-### ⚙️ Components
+### 🧩 Components
 
 There are five components:
 
-| Component  | Description |
-|------------|-------------|
-| `Header`   | Serves as the header of a `Container`. It is displayed at the top of the `Container`. |
+| Component  | Description                                                                                                                 |
+|------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `Header`   | Serves as the header of a `Container`. It is displayed at the top of the `Container`.                                       |
 | `Option`   | Interactive option in a `Container`. To make options selectable, a `Selector` must also be initialized for the `Container`. |
-| `Text`     | Represents a text element in a `Container`. They can be customized using `TextFlags`. |
-| `Separator`| Acts as a separator, typically a horizontal line. They can be customized using `SeparatorStyle`. |
-| `Selector` | Handles navigation and selection of `Option` components. It allows movement between options and selection of one. |
+| `Text`     | Represents a text element in a `Container`. They can be customized using `TextFlags`.                                       |
+| `Separator`| Acts as a separator, typically a horizontal line. They can be customized using `SeparatorStyle`.                            |
+| `Selector` | Handles navigation and selection of `Option` components. It allows movement between options and selection of one.           |
 
-For now, we’ll focus on the `Header` and `Text` components and ignore the `Selector`.
-
-### 🧩 Components
-
-Now, let's add some components to the container. For now, we'll include only a `Header` and a `Text` component. Before adding them, we first need to create them:
-
-```rust
-// Create a header with a label "Hello, World".
-let header = tui::cpn::Header::new("Hello, World")?;
-
-// Create a text with a label "This Is A Text".
-// The second argument (None) is TextFlags, I'll talk about that later.
-let text = tui::cpn::Text::new("This Is A Text", None)?;
-```
+For now, we’ll focus on the `Header` and `Text` components.
 
 ### 🚩 TextFlags
 
-Let’s add some style to our UI! Remember those `TextFlags` I mentioned earlier but didn’t go into detail about? Well, now’s the time to talk about them—they’re what you’ll use to style your Terminal UI. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
+I mentioned earlier that `TextFlags` is for customizing the `Text` component but didn’t go into detail. Well, now’s the time to talk about them. There are three categories of flags, totaling 19 different options. Here’s a breakdown of the categories and what each flag does:
 
 #### 🔹 Alignment
 
@@ -105,15 +92,10 @@ No `COLOR_FORE`? That’s because foreground coloring is the default.
 | `STYLE_UNDER`   | <u>Underlined</u> the text component.             |
 | `STYLE_STRIKE`  | Applies ~~strike through~~ to the text component. |
 
-You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can create a text component that is aligned to the right, has the color red, and is underlined and bold:
+You can combine as many `TextFlags` as you want using the [`bitwise OR operator`](https://en.wikipedia.org/wiki/Bitwise_operation#OR) (|). This gives you a flexible way to mix and match alignment, color, and style to suit your UI needs. Here is how you can combine flags to create a `Text` component that is aligned to the right, has the color red, and is underlined and bold:
 
 ```rust
-let text = tui::cpn::Text::new(
-    "This Is A Text",
-    tui::cpn::TextFlags::ALIGN_RIGHT |
-    tui::cpn::TextFlags::COLOR_RED |
-    tui::cpn::TextFlags::STYLE_BOLD |
-    tui::cpn::TextFlags::STYLE_UNDER)?;
+TextFlags::ALIGN_RIGHT | TextFlags::COLOR_RED | TextFlags::STYLE_BOLD | TextFlags::STYLE_UNDER
 ```
 
 > `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
