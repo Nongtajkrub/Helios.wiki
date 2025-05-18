@@ -151,7 +151,7 @@ There are six steps to drawing the UI. Alternatively, for quick and simple use c
 ```rust
 // Draw the container with a width and height of 60 and 30 using the Container::draw method.
 // We are using the container we created earlier.
-container.draw(40, 20);
+container.draw(60, 30);
 
 // Draw the container with a width and height of 60 and 30 using the `Renderer::simple_draw` method.
 let mut renderer = tui::Renderer::new(60, 30);
