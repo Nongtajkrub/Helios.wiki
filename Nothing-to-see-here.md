@@ -8,7 +8,7 @@
 
 ## 📥 Installing
 
-To install `Feather-Tui`, add the following line to your Cargo.toml. This guide assumes that the optional feature `reduce_abstraction` is enabled:
+To install `Feather-Tui`, add the following line to your `Cargo.toml`. This guide assumes that the optional feature `reduce_abstraction` is enabled:
 
 ```toml
 feather-tui = { version = "4.0.0", features = ["reduce_abstraction"] }
