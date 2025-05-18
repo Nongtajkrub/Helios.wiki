@@ -168,15 +168,13 @@ To render and display our UI to the terminal, we'll need a `Renderer`. Here is h
 let mut renderer = tui::Renderer::new(40, 20);
 ```
 
-You can also create a fullscreen renderer that fills the entire terminal window.
-
-> The Renderer does not currently auto-resize when the terminal size changes. This is a planned feature and may be supported in a future update.
-
-Here's how to create a fullscreen renderer:
+You can also create a fullscreen renderer that fills the entire terminal window:
 
 ```rust
 let mut renderer = tui::Renderer::fullscreen();
 ```
+
+> The Renderer does not currently auto-resize when the terminal size changes. This is a planned feature and may be supported in a future update.
 
 ### 🔌 Readying The Terminal
 
