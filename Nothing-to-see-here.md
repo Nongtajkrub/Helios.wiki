@@ -154,7 +154,7 @@ There are six steps to drawing the UI. Alternatively, for quick and simple use c
 container.draw(40, 20);
 
 // Draw the container with a width and height of 60 and 30 using the `Renderer::simple_draw` method.
-let renderer = tui::Renderer::new(60, 30);
+let mut renderer = tui::Renderer::new(60, 30);
 
 renderer.simple_draw(&mut container)?;
 ```
