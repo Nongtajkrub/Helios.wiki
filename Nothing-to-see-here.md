@@ -38,6 +38,10 @@ fn main() -> tui::FtuiResult<()> {
 
 Let's start by creating a simple terminal UI to understand the basics.
 
+## 🫙 Container
+
+The `Container` is a data structure used to store and organize UI components, including `Header`, `Option`, `Text`, `Separator`, and `Selector`. It is created using a `ContainerBuilder`.
+
 ### 🧩 Components
 
 There are five components:
@@ -122,31 +126,22 @@ Separator::normal(SeparatorStyle::Medium);
 Separator::dotted(SeparatorStyle::Custom('+'));
 ```
 
-### ➕ Adding Components To The Container
-
-Finally, add both components to the container:
-
-```rust
-container.set_header(header);
-container.add_text(text);
-```
-
-Alternatively, you can also use method chaining to add components:
-
-```rust
-container
-    .with_header("Hello, World")?
-    .with_text(
-        "This Is A Text",
-        tui::cpn::TextFlags::ALIGN_RIGHT |
-        tui::cpn::TextFlags::COLOR_RED |
-        tui::cpn::TextFlags::STYLE_UNDER |
-        tui::cpn::TextFlags::STYLE_BOLD)?
-```
-
 ### 🔨 Create A Container
 
-todo
+To create a Container, use the ContainerBuilder. Below is an example that builds a container with a header, two Text components, and a Separator:
+
+```rust
+// This `Container` needs to be mutable if you plan to modify it later.
+let mut container = tui::ContainerBuilder::new()
+    .header("Hello, World!")?
+    .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+    .text(
+        "Green, Bold, Italic, and Right-Aligned Text!",
+        tui::TextFlags::COLOR_GREEN 
+        | tui::TextFlags::STYLE_BOLD 
+        | tui::TextFlags::STYLE_ITALIC)?
+    .build();
+```
 
 ## 🖌️ Draw The UI
 
@@ -170,7 +165,17 @@ To render and display our UI to the terminal, we'll need a `Renderer`. Here is h
 
 ```rust
 // Create a Renderer with a dimension of 40x20 characters.
-let mut renderer = tui::ren::Renderer::new(40, 20);
+let mut renderer = tui::Renderer::new(40, 20);
+```
+
+You can also create a fullscreen renderer that fills the entire terminal window.
+
+> The Renderer does not currently auto-resize when the terminal size changes. This is a planned feature and may be supported in a future update.
+
+Here's how to create a fullscreen renderer:
+
+```rust
+let mut renderer = tui::Renderer::fullscreen();
 ```
 
 ### 🔌 Readying The Terminal
@@ -178,7 +183,7 @@ let mut renderer = tui::ren::Renderer::new(40, 20);
 Before drawing anything to the terminal, we have to prepare the terminal for rendering:
 
 ```rust
-tui::ren::ready()?;
+tui::ready()?;
 ```
 
 ### 🧹 Clearing The Renderer Buffer
@@ -218,7 +223,7 @@ std::thread::sleep(std::time::Duration::from_secs(5));
 Finally, restores the terminal state after rendering is done:
 
 ```rust
-tui::ren::unready()?;
+tui::unready()?;
 ```
 
 ## 📜 Full Code
