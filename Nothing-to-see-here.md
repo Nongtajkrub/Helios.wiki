@@ -1,6 +1,6 @@
 ---
 
-**This guide is only compatible with version v3.0.0 or higher of Feather-Tui!**
+**This guide is only compatible with version v4.0.0 or higher of Feather-Tui!**
 
 ---
 
@@ -8,14 +8,10 @@
 
 ## 📥 Installing
 
-To install Feather-Tui run the following command in your project directory:
-```sh
-cargo add feather-tui
-```
+To install `Feather-Tui`, add the following line to your Cargo.toml. This guide assumes that the optional feature `reduce_abstraction` is enabled:
 
-Alternatively, you can manually add this line to your `Cargo.toml`:
 ```toml
-feather-tui = "3.0.0"
+feather-tui = { version = "4.0.0", features = ["reduce_abstraction"] }
 ```
 
 ## 🔄 Import
@@ -28,10 +24,10 @@ use feather_tui as tui;
 
 ## 🏗️ Main Function
 
-The main function, or the function that is the entry point for your terminal UI code, should return a `tui::err::FtuiResult<T>`. For this guide, I'll assume you're using the `main` function as the entry point for your terminal UI code. Here is how the `main` function should looks:
+The main function, or the function that is the entry point for your terminal UI code, should return a `FtuiResult<T>`. For this guide, I'll assume you're using the `main` function as the entry point for your terminal UI code. Here is how the `main` function should looks:
 
 ```rust
-fn main() -> tui::err::FtuiResult<()> {
+fn main() -> tui::FtuiResult<()> {
     Ok(())
 }
 ```
@@ -42,26 +38,19 @@ fn main() -> tui::err::FtuiResult<()> {
 
 Let's start by creating a simple terminal UI to understand the basics.
 
-## 🫙 Container
+### ⚙️ Components
 
-Let's talk about `Container`. It is used to store and organize UI elements.
+There are five components:
 
-### 🔨 Create A Container
+| Component  | Description |
+|------------|-------------|
+| `Header`   | Serves as the header of a `Container`. It is displayed at the top of the `Container`. |
+| `Option`   | Interactive option in a `Container`. To make options selectable, a `Selector` must also be initialized for the `Container`. |
+| `Text`     | Represents a text element in a `Container`. They can be customized using `TextFlags`. |
+| `Separator`| Acts as a separator, typically a horizontal line. They can be customized using `SeparatorStyle`. |
+| `Selector` | Handles navigation and selection of `Option` components. It allows movement between options and selection of one. |
 
-To create a simple container that contains no UI elements, we can do this:
-
-```rust
-let mut container = tui::con::Container::new();
-```
-
-### ⚙️ Elements
-
-There are two types of elements: **components** and **helpers**. For simple UI we only need the components.
-
-| Types          | Description                                                                                                      |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Components     | include `Header`, `Option`, and `Text`, each serving a different purpose.                                        |
-| Helpers        | currently consist of a single element: the `Selector`, which is used to navigate and select `Option` components. |
+For now, we’ll focus on the `Header` and `Text` components and ignore the `Selector`.
 
 ### 🧩 Components
 
@@ -150,6 +139,10 @@ container
         tui::cpn::TextFlags::STYLE_UNDER |
         tui::cpn::TextFlags::STYLE_BOLD)?
 ```
+
+### 🔨 Create A Container
+
+todo
 
 ## 🖌️ Draw The UI
 
