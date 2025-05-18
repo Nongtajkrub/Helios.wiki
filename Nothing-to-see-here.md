@@ -297,7 +297,7 @@ For the mean time here are some example.
 
 ## Counter Example
 
-Here is a terminal UI counter that you can increment and decrement.
+Here’s a simple terminal UI counter that you can increment and decrement interactively.
 
 ```rust
 use feather_tui as tui;
@@ -364,7 +364,7 @@ fn main() -> tui::FtuiResult<()> {
 
 ## Triggers And Callbacks
 
-Here is the example of using the `Trigger` and `Callback` for a simple static UI.
+Here’s an example of how to use `Trigger`s and `Callback`s to create a simple static UI.
 
 ```rust
 use feather_tui as tui;
