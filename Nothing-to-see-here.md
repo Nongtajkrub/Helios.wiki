@@ -262,8 +262,6 @@ fn main () -> tui::FtuiResult<()> {
 }
 ```
 
-> When running the code, always run in release mode if possible.
-
 ## 🎯 Optimized Code
 
 This is an optimized version of the code. It uses the `Container::draw` method to render the container directly. This approach is ideal for one-off rendering scenarios like this. The result is shorter, cleaner, and easier to read—while producing the same visual output:
@@ -373,6 +371,8 @@ fn main() -> tui::FtuiResult<()> {
 ## Triggers And Callbacks
 
 Here’s an example of how to use `Trigger`s and `Callback`s to create a simple static UI.
+
+> When running the code, always run in release mode if possible.
 
 ```rust
 use feather_tui as tui;
