@@ -135,11 +135,12 @@ To create a Container, use the ContainerBuilder. Below is an example that builds
 let mut container = tui::ContainerBuilder::new()
     .header("Hello, World!")?
     .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+    .separator_normal(tui::SeparatorStyle::Medium)
     .text(
-        "Green, Bold, Italic, and Right-Aligned Text!",
-        tui::TextFlags::COLOR_GREEN 
+        "Blue, Bold, Italic, and Right-Aligned Text!",
+        tui::TextFlags::COLOR_BLUE 
         | tui::TextFlags::STYLE_BOLD 
-        | tui::TextFlags::STYLE_ITALIC)?
+        | tui::TextFlags::STYLE_ITALIC | tui::TextFlags::ALIGN_RIGHT)?
     .build();
 ```
 
@@ -231,31 +232,28 @@ Congratulations, we’re done! Or are we? Before we optimize our code, here’s 
 ```rust
 use feather_tui as tui;
 
-fn main () -> tui::err::FtuiResult<()> {
-    let mut container = tui::con::Container::new();
+fn main () -> tui::FtuiResult<()> {
+    let mut container = tui::ContainerBuilder::new()
+        .header("Hello, World!")?
+        .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+        .separator_normal(tui::SeparatorStyle::Medium)
+        .text(
+            "Blue, Bold, Italic, and Right-Aligned Text!",
+            tui::TextFlags::COLOR_BLUE 
+            | tui::TextFlags::STYLE_BOLD 
+            | tui::TextFlags::STYLE_ITALIC | tui::TextFlags::ALIGN_RIGHT)?
+        .build();
 
-    let header = tui::cpn::Header::new("Hello, World")?;
-    let text = 
-        tui::cpn::Text::new(
-            "This Is A Text",
-            tui::cpn::TextFlags::ALIGN_RIGHT |
-            tui::cpn::TextFlags::COLOR_RED |
-            tui::cpn::TextFlags::STYLE_BOLD |
-            tui::cpn::TextFlags::STYLE_UNDER)?;
+    let mut renderer = tui::Renderer::new(60, 30);
 
-    container.set_header(header);
-    container.add_text(text);
-
-    let mut renderer = tui::ren::Renderer::new(40, 20);
-
-    tui::ren::ready();
+    tui::ready()?;
 
     renderer.clear();
     renderer.render(&mut container)?;
     renderer.draw()?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready()?;
+    tui::unready()?;
 
     Ok(())
 }
@@ -263,26 +261,28 @@ fn main () -> tui::err::FtuiResult<()> {
 
 ## 🎯 Optimized Code
 
-Here's the optimized version of the code. This version is shorter, cleaner, and easier to read while achieving the same result:
+This is an optimized version of the code. It uses the `Container::draw` method to render the container directly. This approach is ideal for one-off rendering scenarios like this. The result is shorter, cleaner, and easier to read—while producing the same visual output:
 
 ```rust
 use feather_tui as tui;
 
-fn main() -> tui::err::FtuiResult<()> {
-    tui::ren::ready()?;
+fn main () -> tui::FtuiResult<()> {
+    tui::ready()?;
 
-    tui::con::Container::new()
-        .with_header("Hello, World")?
-        .with_text(
-            "This Is A Text",
-            tui::cpn::TextFlags::ALIGN_RIGHT |
-            tui::cpn::TextFlags::COLOR_RED |
-            tui::cpn::TextFlags::STYLE_UNDER |
-            tui::cpn::TextFlags::STYLE_BOLD)?
-        .draw(40, 20)?;
+    tui::ContainerBuilder::new()
+        .header("Hello, World!")?
+        .text("Red Background Text!", tui::TextFlags::COLOR_RED_BACK)?
+        .separator_normal(tui::SeparatorStyle::Medium)
+        .text(
+            "Blue, Bold, Italic, and Right-Aligned Text!",
+            tui::TextFlags::COLOR_BLUE 
+            | tui::TextFlags::STYLE_BOLD 
+            | tui::TextFlags::STYLE_ITALIC | tui::TextFlags::ALIGN_RIGHT)?
+        .build()
+        .draw(60, 30)?;
 
     std::thread::sleep(std::time::Duration::from_secs(5));
-    tui::ren::unready()?;
+    tui::unready()?;
 
     Ok(())
 }
