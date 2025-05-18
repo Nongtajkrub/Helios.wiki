@@ -230,7 +230,8 @@ tui::unready()?;
 
 Congratulations, we’re done! Or are we? Before we optimize our code, here’s the unoptimized version:
 
-> When running the code, always run in release mode if possible.
+> When running the code, always run in release mode if possible.  
+> For this example, the optional feature `reduce_abstraction` needs to be enabled.
 
 ```rust
 use feather_tui as tui;
@@ -266,7 +267,8 @@ fn main () -> tui::FtuiResult<()> {
 
 This is an optimized version of the code. It uses the `Container::draw` method to render the container directly. This approach is ideal for one-off rendering scenarios like this. The result is shorter, cleaner, and easier to read—while producing the same visual output:
 
-> When running the code, always run in release mode if possible.
+> When running the code, always run in release mode if possible.  
+> For this example, the optional feature `reduce_abstraction` needs to be enabled.
 
 ```rust
 use feather_tui as tui;
