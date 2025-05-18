@@ -43,7 +43,7 @@ Let's start by creating a simple terminal UI to understand the basics.
 There are five components:
 
 | Component  | Description                                                                                                                 |
-|------------|-----------------------------------------------------------------------------------------------------------------------------|
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `Header`   | Serves as the header of a `Container`. It is displayed at the top of the `Container`.                                       |
 | `Option`   | Interactive option in a `Container`. To make options selectable, a `Selector` must also be initialized for the `Container`. |
 | `Text`     | Represents a text element in a `Container`. They can be customized using `TextFlags`.                                       |
@@ -99,6 +99,18 @@ TextFlags::ALIGN_RIGHT | TextFlags::COLOR_RED | TextFlags::STYLE_BOLD | TextFlag
 ```
 
 > `Feather-Tui` uses [`ANSI escape sequences`](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797) to apply styles. However, not all terminal emulators support every sequence. This means some styles might not appear correctly depending on the terminal you're using. For the best experience and full styling support, I recommend using [`alacritty`](https://github.com/alacritty/alacritty)—it's the terminal I used to test all of `Feather-Tui`’s features.
+
+### 📏 SeparatorStyle
+
+I also mentioned earlier that `SeparatorStyle` is for customizing the `Separator` component. There are five different styles for the `Separator` component. Here’s how each style looks:
+
+| Styles         | Purpose                               |
+| -------------- | ------------------------------------- |
+| `Solid`        | █████████████████████████████████████ |
+| `Medium`       | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ |
+| `Thin`         | ───────────────────────────────────── |
+| `Double`       | ═════════════════════════════════════ |
+| `Custom(char)` | A custom character for the separator. |
 
 ### ➕ Adding Components To The Container
 
